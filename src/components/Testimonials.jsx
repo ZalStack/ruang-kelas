@@ -3,7 +3,7 @@ import Testimoni1 from '../assets/videos/testimoni1.mp4'
 import Testimoni2 from '../assets/videos/testimoni2.mp4'
 import Testimoni3 from '../assets/videos/testimoni3.mp4'
 import Photo1 from '../assets/images/photo1.jpg'
-import Photo2 from '../assets/images/Photo2.jpg'
+import Photo2 from '../assets/images/photo2.jpg'
 import Photo3 from '../assets/images/photo3.jpg'
 
 export default function Testimonials() {
