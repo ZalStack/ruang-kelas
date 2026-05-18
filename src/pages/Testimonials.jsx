@@ -7,16 +7,11 @@ export default function Testimonials() {
       <div className="container mx-auto px-4">
         <h1 className="text-4xl font-bold text-center mb-4">Testimoni Siswa</h1>
         <p className="text-xl text-center text-gray-600 mb-12 max-w-3xl mx-auto">
-          Testimoni Siswa yang pernah kak agus bimbing sebelumnya !
+          Cerita sukses siswa yang pernah dibimbing Kak Agus!
         </p>
-        
         <TestimonialsComponent />
-        
         <div className="mt-12 text-center">
-          <Link 
-            to="/register" 
-            className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold inline-block"
-          >
+          <Link to="/register" className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold inline-block transition">
             Daftar Sekarang
           </Link>
         </div>
