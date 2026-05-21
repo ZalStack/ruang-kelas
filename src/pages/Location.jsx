@@ -1,132 +1,105 @@
 import { Link } from 'react-router-dom';
-import { 
-  MapPinIcon, 
-  GlobeAltIcon, 
-  HomeIcon, 
-  VideoCameraIcon,
-  ClockIcon,
-  CurrencyDollarIcon,
-  CheckBadgeIcon
-} from '@heroicons/react/24/outline';
+import { SERVICES, ONLINE_SESSIONS, ONLINE_DAYS, CONTACT } from '../utils/constants';
 
 export default function Location() {
   return (
-    <div className="py-16 mt-10 bg-gradient-to-b from-blue-50 to-white">
-      <div className="container mx-auto px-4 max-w-4xl">
+    <div className="py-20 mt-10 bg-gradient-to-b from-white to-gray-50">
+      <div className="container mx-auto px-4 max-w-5xl">
         <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold">Tempat Belajar</h1>
-          <p className="mt-4 text-lg text-gray-600">Pilih metode belajar yang nyaman untuk Anda</p>
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Tempat & Metode Belajar</h1>
+          <p className="text-lg text-gray-500 max-w-2xl mx-auto">
+            Pilih metode belajar yang paling nyaman dan sesuai dengan kebutuhan Anda
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Offline */}
-          <div className="bg-white rounded-2xl shadow-lg p-8 border-t-4 border-green-500 hover:shadow-xl transition-shadow">
-            <div className="flex justify-center mb-6">
-              <div className="bg-green-100 p-4 rounded-full">
-                <HomeIcon className="h-10 w-10 text-green-600" />
-              </div>
-            </div>
-            <h2 className="text-2xl font-bold text-center mb-2">Les Private Offline</h2>
-            <p className="text-center text-gray-500 mb-6">Pengajar datang ke rumah Anda</p>
-            
-            <div className="space-y-3 mb-6">
-              <div className="flex items-center text-gray-700">
-                <MapPinIcon className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                <span className="text-sm">Bojonggede, Kabupaten Bogor & sekitar</span>
-              </div>
-              <div className="flex items-center text-gray-700">
-                <ClockIcon className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                <span className="text-sm">Jadwal fleksibel (sesuai kesepakatan)</span>
-              </div>
-              <div className="flex items-center text-gray-700">
-                <CurrencyDollarIcon className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                <span className="text-sm font-semibold">Rp 150.000 / sesi (90 menit)</span>
-              </div>
-            </div>
+        {/* Bimbingan Online */}
+        <div className="bg-white rounded-2xl shadow-lg p-8 mb-8 border-t-4 border-blue-500">
+          <div className="text-center mb-6">
+            <span className="text-4xl">💻</span>
+            <h2 className="text-2xl font-bold text-gray-900 mt-3">Bimbingan Online</h2>
+            <p className="text-gray-500 mt-1">Via Google Classroom & Zoom Meeting</p>
+            <p className="text-xl font-bold text-blue-600 mt-2">Rp 300.000 / 12 Pertemuan</p>
+          </div>
 
-            <div className="bg-green-50 p-4 rounded-lg mb-6">
-              <h4 className="font-semibold text-green-700 mb-2 flex items-center">
-                <CheckBadgeIcon className="h-5 w-5 mr-1" /> Keunggulan
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div className="bg-blue-50 rounded-xl p-5">
+              <h4 className="font-semibold text-blue-700 mb-3 flex items-center gap-2">
+                <span>📅</span> Jadwal Sesi
               </h4>
-              <ul className="space-y-1 text-sm text-green-600">
-                <li>• Tatap muka langsung</li>
-                <li>• Fokus 1-on-1</li>
-                <li>• Waktu fleksibel</li>
-                <li>• Semua mata pelajaran</li>
-              </ul>
+              <div className="space-y-2">
+                {ONLINE_SESSIONS.map((session) => (
+                  <div key={session.id} className="flex items-center gap-2 text-sm text-blue-600">
+                    <span>{session.icon}</span>
+                    <span>{session.label}</span>
+                  </div>
+                ))}
+              </div>
             </div>
+            <div className="bg-blue-50 rounded-xl p-5">
+              <h4 className="font-semibold text-blue-700 mb-3 flex items-center gap-2">
+                <span>📆</span> Hari Belajar
+              </h4>
+              <div className="flex flex-wrap gap-2">
+                {ONLINE_DAYS.map((day) => (
+                  <span key={day} className="bg-white text-blue-600 px-3 py-1 rounded-lg text-sm font-medium shadow-sm">
+                    {day}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
 
-            <Link to="/register" className="block text-center bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition font-semibold">
-              Daftar Les Private
+          <Link to="/register" className="block text-center bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">
+            Daftar Bimbingan Online
+          </Link>
+        </div>
+
+        {/* Les Private */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Online */}
+          <div className="bg-white rounded-2xl shadow-lg p-8 border-t-4 border-purple-500">
+            <div className="text-center mb-6">
+              <span className="text-4xl">🎥</span>
+              <h2 className="text-2xl font-bold text-gray-900 mt-3">Les Private Online</h2>
+              <p className="text-gray-500 mt-1">1-on-1 via Zoom/Google Meet</p>
+              <p className="text-xl font-bold text-purple-600 mt-2">Rp 150.000 / Sesi</p>
+            </div>
+            <ul className="space-y-2 mb-6 text-sm text-gray-600">
+              <li className="flex items-center gap-2"><span className="text-purple-500">✓</span> Jadwal fleksibel</li>
+              <li className="flex items-center gap-2"><span className="text-purple-500">✓</span> 1 murid 1 pengajar</li>
+              <li className="flex items-center gap-2"><span className="text-purple-500">✓</span> Semua mata pelajaran</li>
+            </ul>
+            <Link to="/register" className="block text-center bg-purple-600 text-white py-3 rounded-xl font-semibold hover:bg-purple-700 transition">
+              Daftar Les Online
             </Link>
           </div>
 
-          {/* Online */}
-          <div className="bg-white rounded-2xl shadow-lg p-8 border-t-4 border-blue-500 hover:shadow-xl transition-shadow">
-            <div className="flex justify-center mb-6">
-              <div className="bg-blue-100 p-4 rounded-full">
-                <GlobeAltIcon className="h-10 w-10 text-blue-600" />
-              </div>
+          {/* Offline */}
+          <div className="bg-white rounded-2xl shadow-lg p-8 border-t-4 border-green-500">
+            <div className="text-center mb-6">
+              <span className="text-4xl">🏠</span>
+              <h2 className="text-2xl font-bold text-gray-900 mt-3">Les Private Offline</h2>
+              <p className="text-gray-500 mt-1">Pengajar datang ke rumah</p>
+              <p className="text-xl font-bold text-green-600 mt-2">Rp 150.000 / Sesi</p>
             </div>
-            <h2 className="text-2xl font-bold text-center mb-2">Bimbingan Online</h2>
-            <p className="text-center text-gray-500 mb-6">Belajar dari mana saja via Zoom & Google Classroom</p>
-            
-            <div className="space-y-3 mb-6">
-              <div className="flex items-center text-gray-700">
-                <VideoCameraIcon className="h-5 w-5 text-blue-500 mr-3 flex-shrink-0" />
-                <span className="text-sm">Zoom Meeting & Google Classroom</span>
-              </div>
-              <div className="flex items-center text-gray-700">
-                <ClockIcon className="h-5 w-5 text-blue-500 mr-3 flex-shrink-0" />
-                <span className="text-sm">Senin, Selasa, Kamis, Jumat</span>
-              </div>
-              <div className="flex items-center text-gray-700">
-                <CurrencyDollarIcon className="h-5 w-5 text-blue-500 mr-3 flex-shrink-0" />
-                <span className="text-sm font-semibold">Rp 300.000 / 12 pertemuan</span>
-              </div>
-            </div>
-
-            {/* Jadwal */}
-            <div className="bg-blue-50 p-4 rounded-lg mb-6">
-              <h4 className="font-semibold text-blue-700 mb-2">Jadwal Sesi</h4>
-              <div className="space-y-1 text-sm text-blue-600">
-                <p>🌅 Pagi: 08:00-09:30 / 09:00-10:30</p>
-                <p>☀️ Siang: 13:00-14:30</p>
-                <p>🌤️ Sore: 16:00-17:30</p>
-                <p>🌙 Malam: 19:00-20:30</p>
-              </div>
-            </div>
-
-            <Link to="/register" className="block text-center bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition font-semibold">
-              Daftar Bimbingan
+            <ul className="space-y-2 mb-6 text-sm text-gray-600">
+              <li className="flex items-center gap-2"><span className="text-green-500">✓</span> Tatap muka langsung</li>
+              <li className="flex items-center gap-2"><span className="text-green-500">✓</span> Area Bojonggede & sekitar</li>
+              <li className="flex items-center gap-2"><span className="text-green-500">✓</span> Jadwal fleksibel</li>
+            </ul>
+            <Link to="/register" className="block text-center bg-green-600 text-white py-3 rounded-xl font-semibold hover:bg-green-700 transition">
+              Daftar Les Offline
             </Link>
           </div>
         </div>
 
-        {/* Les Private Online */}
-        <div className="mt-8 bg-white rounded-2xl shadow-lg p-8 border-t-4 border-purple-500 max-w-md mx-auto hover:shadow-xl transition-shadow">
-          <div className="flex justify-center mb-6">
-            <div className="bg-purple-100 p-4 rounded-full">
-              <VideoCameraIcon className="h-10 w-10 text-purple-600" />
-            </div>
+        {/* Lokasi */}
+        <div className="mt-8 bg-white rounded-2xl shadow-lg p-6 text-center">
+          <div className="flex items-center justify-center gap-2 text-gray-700 mb-2">
+            <span>📍</span>
+            <span className="font-semibold">Lokasi Kami</span>
           </div>
-          <h2 className="text-2xl font-bold text-center mb-2">Les Private Online</h2>
-          <p className="text-center text-gray-500 mb-6">1-on-1 via Zoom/Google Meet</p>
-          
-          <div className="space-y-3 mb-6">
-            <div className="flex items-center text-gray-700">
-              <ClockIcon className="h-5 w-5 text-purple-500 mr-3" />
-              <span className="text-sm">Jadwal fleksibel</span>
-            </div>
-            <div className="flex items-center text-gray-700">
-              <CurrencyDollarIcon className="h-5 w-5 text-purple-500 mr-3" />
-              <span className="text-sm font-semibold">Rp 150.000 / sesi</span>
-            </div>
-          </div>
-
-          <Link to="/register" className="block text-center bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition font-semibold">
-            Daftar Les Online
-          </Link>
+          <p className="text-gray-500 text-sm">{CONTACT.address}</p>
         </div>
       </div>
     </div>

@@ -2,49 +2,46 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Stars } from '@react-three/drei';
 import { Link } from 'react-router-dom';
 import { Suspense, useRef } from 'react';
-import * as THREE from 'three';
+import { APP_NAME } from '../utils/constants';
 
 function FloatingShapes() {
   const groupRef = useRef();
   
   useFrame((state) => {
     if (groupRef.current) {
-      groupRef.current.rotation.y += 0.003;
-      groupRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.2) * 0.1;
+      groupRef.current.rotation.y += 0.002;
+      groupRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.15) * 0.08;
     }
   });
 
+  const shapes = [
+    { geometry: 'tetrahedron', pos: [-3, 2, -2], size: 1.2, color: '#3B82F6', opacity: 0.35 },
+    { geometry: 'sphere', pos: [3, 1, -3], size: 1, color: '#8B5CF6', opacity: 0.25 },
+    { geometry: 'icosahedron', pos: [0, 0, -1], size: 1.5, color: '#06B6D4', opacity: 0.2 },
+    { geometry: 'torus', pos: [4, -1, -4], size: [1.5, 0.3], color: '#10B981', opacity: 0.25 },
+    { geometry: 'octahedron', pos: [-4, -2, -3], size: 1, color: '#F59E0B', opacity: 0.25 },
+  ];
+
   return (
     <group ref={groupRef}>
-      {/* Tetrahedron - Matematika */}
-      <mesh position={[-3, 2, -2]}>
-        <tetrahedronGeometry args={[1.2]} />
-        <meshStandardMaterial color="#3B82F6" transparent opacity={0.4} wireframe />
-      </mesh>
-      
-      {/* Sphere - Fisika */}
-      <mesh position={[3, 1, -3]}>
-        <sphereGeometry args={[1, 32, 32]} />
-        <meshStandardMaterial color="#8B5CF6" transparent opacity={0.3} wireframe />
-      </mesh>
-      
-      {/* Icosahedron - Kimia */}
-      <mesh position={[0, 0, -1]}>
-        <icosahedronGeometry args={[1.5]} />
-        <meshStandardMaterial color="#06B6D4" transparent opacity={0.2} wireframe />
-      </mesh>
-      
-      {/* Torus */}
-      <mesh position={[4, -1, -4]} rotation={[0.5, 0, 0]}>
-        <torusGeometry args={[1.5, 0.3, 16, 32]} />
-        <meshStandardMaterial color="#10B981" transparent opacity={0.3} wireframe />
-      </mesh>
-      
-      {/* Octahedron */}
-      <mesh position={[-4, -2, -3]}>
-        <octahedronGeometry args={[1]} />
-        <meshStandardMaterial color="#F59E0B" transparent opacity={0.3} wireframe />
-      </mesh>
+      {shapes.map((shape, i) => {
+        const MeshComponent = shape.geometry === 'torus' 
+          ? <torusGeometry args={shape.size} />
+          : shape.geometry === 'tetrahedron'
+          ? <tetrahedronGeometry args={[shape.size]} />
+          : shape.geometry === 'icosahedron'
+          ? <icosahedronGeometry args={[shape.size]} />
+          : shape.geometry === 'octahedron'
+          ? <octahedronGeometry args={[shape.size]} />
+          : <sphereGeometry args={[shape.size, 32, 32]} />;
+
+        return (
+          <mesh key={i} position={shape.pos} rotation={shape.geometry === 'torus' ? [0.5, 0, 0] : [0, 0, 0]}>
+            {MeshComponent}
+            <meshStandardMaterial color={shape.color} transparent opacity={shape.opacity} wireframe />
+          </mesh>
+        );
+      })}
     </group>
   );
 }
@@ -62,39 +59,57 @@ export default function Hero() {
           <Suspense fallback={null}>
             <FloatingShapes />
           </Suspense>
-          <OrbitControls enableZoom={false} autoRotate autoRotateSpeed={0.8} enablePan={false} />
+          <OrbitControls enableZoom={false} autoRotate autoRotateSpeed={0.5} enablePan={false} />
         </Canvas>
       </div>
 
       {/* Konten */}
       <div className="relative z-10 flex items-center justify-center h-full px-4">
-        <div className="max-w-2xl bg-black/50 backdrop-blur-lg p-10 rounded-3xl shadow-2xl border border-white/10">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
-            <span className="text-blue-400">Ruang</span>{' '}
-            <span className="text-purple-400">Kelas</span>
+        <div className="max-w-2xl text-center">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 mb-6">
+            <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+            <span className="text-white/80 text-sm">Pendaftaran Dibuka</span>
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4 leading-tight">
+            Selamat Datang di{' '}
+            <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+              {APP_NAME}
+            </span>
           </h1>
-          <p className="text-xl text-white/70 mb-4">
-            Bimbingan Belajar Matematika • Fisika • Kimia
+          
+          <p className="text-lg sm:text-xl text-white/70 mb-3">
+            📐 Matematika • ⚡ Fisika • 🧪 Kimia
           </p>
-          <p className="text-lg text-white/80 mb-8 leading-relaxed">
-            Belajar jadi lebih mudah dan menyenangkan bersama pengajar berpengalaman. 
-            Tersedia program untuk SD, SMP, dan SMA secara online maupun offline.
+          
+          <p className="text-base sm:text-lg text-white/60 mb-8 max-w-xl mx-auto leading-relaxed">
+            Bimbingan belajar profesional untuk SD, SMP, dan SMA. 
+            Tersedia online via Zoom & Google Classroom, atau offline dengan pengajar datang ke rumah.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Link 
-              to="/register" 
-              className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-3 rounded-lg font-semibold text-center shadow-lg transition duration-300"
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              to="/register"
+              className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-3.5 rounded-xl font-semibold text-base shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
             >
-              Daftar Sekarang
+              Daftar Sekarang 🚀
             </Link>
-            <Link 
-              to="/levels" 
-              className="border border-white/30 hover:border-white/50 text-white px-8 py-3 rounded-lg font-semibold text-center transition duration-300"
+            <Link
+              to="/levels"
+              className="border-2 border-white/30 hover:border-white/50 text-white px-8 py-3.5 rounded-xl font-semibold text-base backdrop-blur-sm transition-all duration-300 hover:bg-white/10"
             >
-              Lihat Program
+              Lihat Program 📚
             </Link>
           </div>
         </div>
+      </div>
+
+      {/* Scroll Indicator */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce">
+        <svg className="w-6 h-6 text-white/50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
       </div>
     </section>
   );

@@ -1,18 +1,20 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { useEffect } from "react";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Levels from "./pages/Levels";
-import System from "./pages/System";
-import Location from "./pages/Location";
-import Testimonials from "./pages/Testimonials";
-import Register from "./pages/Register";
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import AIChat from './components/AIChat';
+import Home from './pages/Home';
+import About from './pages/About';
+import Levels from './pages/Levels';
+import System from './pages/System';
+import Location from './pages/Location';
+import Testimonials from './pages/Testimonials';
+import Register from './pages/Register';
+import { APP_NAME } from './utils/constants';
 
-function App() {
+export default function App() {
   useEffect(() => {
-    document.title = "Ruang Kelas - Bimbel Matematika, Fisika, Kimia";
+    document.title = `${APP_NAME} - Bimbel Matematika, Fisika, Kimia`;
   }, []);
 
   return (
@@ -31,9 +33,8 @@ function App() {
           </Routes>
         </main>
         <Footer />
+        <AIChat />
       </div>
     </Router>
   );
 }
-
-export default App;
